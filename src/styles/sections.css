@@ -79,6 +79,8 @@ main > section, .liner-notes, main.pp { position: relative; z-index: 0; } /* the
 /* The rings are larger than this short section: clip them at its top edge only, so they stay out of Studio
    but still fade out over the footer. */
 .contact { clip-path: inset(0 -100vw -100vh -100vw); }
+/* Between Resume and Contact (Studio is archived), the same hairline across the window as between the other sections. */
+.contact::before { content: ""; position: absolute; z-index: -1; top: 0; left: 50%; width: 100vw; margin-left: -50vw; border-top: 1.5px solid var(--color-rule); }
 .mail { position: relative; }
 .mail::before, .mail::after {
   content: ""; position: absolute; z-index: -1; left: 1.5rem; top: 50%; width: min(44rem, calc(200vw - 5rem)); aspect-ratio: 1; /* stays inside narrow screens */

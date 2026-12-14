@@ -119,6 +119,10 @@
   .m-label { display: none; }
 }
 
+/* Cover buttons: a small icon before the label (download for Resume, envelope for Email). */
+.cover .cta .btn { gap: var(--space-2); }
+.cover .cta .btn svg { width: 18px; height: 18px; flex: 0 0 auto; }
+
 /* Cover: GitHub and LinkedIn as small links under the Resume and Email buttons. */
 .cover-links { margin-top: var(--space-3); font-size: var(--text-sm); gap: 0 var(--space-5); }
 .cover-links a { gap: var(--space-2); }
