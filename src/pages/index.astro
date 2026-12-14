@@ -9,7 +9,7 @@ import SideB from '../components/SideB.astro';
 import SeasonGear from '../components/SeasonGear.astro';
 import ControlChart from '../components/ControlChart.astro';
 import '../styles/seasons.css';
-import { profile, projects, media, resume, now, studio, hasStudio } from '../lib/content.js';
+import { profile, projects, media, resume, now, studio, hasStudio, studioArchived } from '../lib/content.js';
 
 const initials = (name) => {
   const words = name.trim().split(/\s+/);
@@ -155,6 +155,7 @@ const [user, domain] = profile.email.split('@');
       </section>
     )}
 
+    {studioArchived && <><span id="studio"></span><span id="media"></span></>}{/* Studio is archived; old #studio and #media links land on Contact. */}
     <section class="sec contact" id="contact" aria-labelledby="h-contact">
       <h2 class="sh" id="h-contact">{profile.contact_heading}</h2>
       <p class="muted">{profile.contact_text.split('\n').map((line, i) => <>{i > 0 && <br />}{line}</>)}</p>

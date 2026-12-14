@@ -24,6 +24,8 @@ Empty values hide things instead of showing a placeholder: a project with `links
 
 ### Studio images
 
+Studio is archived (Dec 2026): `archived: true` at the top of `content/studio.yaml` hides the section and its nav tab, and old `#studio` / `#media` links land on Contact. Set it to `false` to bring Studio back.
+
 Each drawing or photo in `content/studio.yaml` has a `title` (read aloud by screen readers), an `image` (the thumbnail in the film strip, about 560 px tall), an optional `full` (the full-size file the frame links to), and `width`/`height` (the full image's pixel size). The width and height set the frame's shape, so nothing gets cropped. The `drawings` list shows as Digital art and `photos` as Photography. A frame with a `full` image opens in the image viewer (arrows, swipe, Esc or Back to close).
 
 ### Project icons
