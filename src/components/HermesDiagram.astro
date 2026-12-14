@@ -1,5 +1,5 @@
 ---
-// hermes signal path, drawn from its description in content/projects.yaml.
+// Hermes signal path, drawn from its description in content/projects.yaml.
 // Two layouts of the same graph: horizontal for wide screens, vertical for phones (CSS picks one).
 // Each step links to the file in github.com/ennels/hermes that does it. The boxes are a mouse shortcut
 // (out of the tab order); the list under the figure carries the same links for keyboards and screen readers.
@@ -23,7 +23,7 @@ const STEPS = [
   ['Paper orders', 'modules/executor.py'],
 ];
 const EDGES = [['clock', 'feed'], ['feed', 'claude'], ['feed', 'gemini'], ['claude', 'merge'], ['gemini', 'merge'], ['merge', 'risk'], ['risk', 'orders']];
-const LABEL = 'hermes signal path: on weekdays at 9:45 ET it pulls prices and news, asks Claude and Gemini for a call on each ticker, merges the two calls, runs them through risk rules, and places paper orders through Alpaca.';
+const LABEL = 'Hermes signal path: on weekdays at 9:45 ET it pulls prices and news, asks Claude and Gemini for a call on each ticker, merges the two calls, runs them through risk rules, and places paper orders through Alpaca.';
 
 function layout(vertical) {
   const W = vertical ? 340 : 960, H = vertical ? 640 : 300;
