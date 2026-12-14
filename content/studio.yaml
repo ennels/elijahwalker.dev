@@ -10,6 +10,9 @@
 #   full:    the full-size file the viewer opens (optional)
 #   width, height: the full image's pixel size. They set the shape, so nothing gets cropped.
 
+# Archived Dec 14, 2026: the section and its nav tab are hidden. Set to false to bring Studio back.
+archived: true
+
 drawings:
   - name: "Blue portrait"
     title: "Portrait study in blue pencil: a young man looking back over his shoulder"

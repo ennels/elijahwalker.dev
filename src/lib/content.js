@@ -29,7 +29,9 @@ export const SITE = 'https://elijahwalker.dev';
 export const projectHref = (id) => `/projects/${id}/`;
 
 // Sections with nothing in them hide, and leave the nav with them.
-export const hasStudio = () => studio.drawings.length + studio.photos.length + studio.music.length + media.length > 0;
+// Studio is archived (Elijah, Dec 14): `archived: true` in studio.yaml hides it and its nav tab; the content and files stay.
+export const studioArchived = rawStudio.archived === true;
+export const hasStudio = () => !studioArchived && studio.drawings.length + studio.photos.length + studio.music.length + media.length > 0;
 export const navItems = () => [
   ...(projects.length ? [['projects', 'Projects']] : []),
   ['about', 'About'],
