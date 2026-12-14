@@ -54,8 +54,12 @@ if (bar) {
 }
 
 // Current section: the last one whose top has passed 40% of the way down the window. At the very bottom of
-// the page, the last section (Contact is too short to reach that line on tall screens).
+// the page, the last section (Contact is too short to reach that line on tall screens). "Bottom" is the
+// footer's bottom edge, not scrollHeight: the Contact rings drift past the footer and change scrollHeight by a
+// few pixels as you scroll, so a jump to Contact could land short of it and leave Resume marked.
 const spy = navLinks.map((a) => [a, target(a)]).filter(([, t]) => t);
+const foot = document.getElementById('footer');
+const atEnd = () => scrollY > 0 && innerHeight + 2 >= (foot ? foot.getBoundingClientRect().bottom : root.scrollHeight - scrollY);
 if (spy.length) {
   let raf = 0;
   let marked; // touch the DOM only when the section changes, not on every scroll frame
@@ -64,7 +68,7 @@ if (spy.length) {
     const line = innerHeight * 0.4;
     let cur = null;
     for (const [a, t] of spy) if (t.getBoundingClientRect().top <= line) cur = a;
-    if (scrollY > 0 && innerHeight + scrollY >= root.scrollHeight - 2) cur = spy.at(-1)[0];
+    if (atEnd()) cur = spy.at(-1)[0];
     if (cur === marked) return;
     marked = cur;
     for (const [a] of spy) a === cur ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
