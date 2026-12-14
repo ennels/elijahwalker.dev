@@ -103,7 +103,7 @@ const [user, domain] = profile.email.split('@');
       <div class="liner">
         <div class="prose">{profile.about.map((t) => <p>{marks(t).map((x, i) => (i % 2 ? <mark class="hl">{x}</mark> : x))}</p>)}</div>
         {profile.facts?.length > 0 && (
-          <dl class="credits-list">{profile.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
+          <dl class="credits-list">{profile.facts.map((f) => <div><dt>{f.label}</dt><dd>{String(f.value).split('\n').map((line, i) => <>{i > 0 && <br />}{line}</>)}</dd></div>)}</dl>
         )}
       </div>
       {now.items?.length > 0 && (
