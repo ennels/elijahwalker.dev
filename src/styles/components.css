@@ -103,6 +103,30 @@
   border-radius: var(--radius-round); background: currentColor; vertical-align: 3px;
 }
 .t-desc { max-width: 40rem; }
+
+/* More projects: one line each under the two featured ones. Name | label | summary on wide screens; stacked on phones. */
+.more-h { margin-top: var(--space-6); font: italic var(--weight-medium) var(--text-base)/var(--leading-ui) var(--font-display); }
+.tracks-more { list-style: none; padding: 0; margin-top: var(--space-3); border-top: 1.5px solid var(--color-ink); }
+.tracks-more li {
+  --indent: 2.75rem; display: grid; grid-template-columns: 15rem 8.5rem minmax(0, 1fr); column-gap: var(--space-5);
+  align-items: center; padding: var(--space-1) 0 var(--space-1) var(--indent); border-bottom: 1px solid var(--color-rule);
+}
+.m-title { font: var(--weight-heavy) var(--text-md)/var(--leading-snug) var(--font-display); letter-spacing: -.01em; }
+.m-label { font-weight: var(--weight-strong); font-size: var(--text-sm); }
+.m-desc { color: var(--color-ink-muted); max-width: 48rem; }
+@media (max-width: 900px) {
+  .tracks-more li { --indent: 2.25rem; grid-template-columns: minmax(0, 1fr); row-gap: 2px; padding-block: var(--space-3); }
+  .m-label { display: none; }
+}
+
+/* Cover buttons: a small icon before the label (download for Resume, envelope for Email). */
+.cover .cta .btn { gap: var(--space-2); }
+.cover .cta .btn svg { width: 18px; height: 18px; flex: 0 0 auto; }
+
+/* Cover: GitHub and LinkedIn as small links under the Resume and Email buttons. */
+.cover-links { margin-top: var(--space-3); font-size: var(--text-sm); gap: 0 var(--space-5); }
+.cover-links a { gap: var(--space-2); }
+.cover-links svg { width: 1rem; height: 1rem; flex: 0 0 auto; }
 .credits { font-size: var(--text-sm); color: var(--color-ink-muted); }
 .credits > span:first-child { font-family: var(--font-display); font-style: italic; color: var(--color-ink); }
 .t-links { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); font-weight: var(--weight-strong); }

@@ -210,7 +210,7 @@ html { timeline-scope: --cover-name; }
 @keyframes hl-swipe { from { background-size: 0% 76%; } to { background-size: 100% 76%; } }
 @keyframes tl-draw { from { transform: scaleY(0); } to { transform: none; } }
 @keyframes tl-dot { from { background-color: var(--color-ground); transform: scale(.7); } to { background-color: var(--color-ink); transform: none; } }
-@keyframes tl-entry { from { opacity: .2; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes tl-entry { from { transform: translateY(8px); } to { transform: none; } } /* slide only: text keeps full contrast (Elijah, Dec 14) */
 @keyframes depth-back { to { transform: translateY(4%); } }
 @keyframes depth-who { to { transform: translateY(12%); } }
 @keyframes depth-front { to { transform: translateY(18%); } }
